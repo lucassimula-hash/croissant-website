@@ -348,79 +348,77 @@
       .nav-links { display: none; }
     }
 
-    /* === SECTION: PROBLEM === */
+    /* ══════════ PROBLEM ══════════ */
     #problem {
-      padding-block: var(--section-padding);
-      background-color: var(--color-bg);
+      padding: var(--space-5xl) 0;
+      background: var(--surface-0);
     }
-
+    #problem .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
     .problem-header {
-      max-width: 560px;
+      /* Override shared centering rule (lines 153-161) for this section */
+      text-align: left;
+      max-width: 40rem;
+      margin-bottom: var(--space-3xl);
+      /* Reset shared auto margins */
+      margin-left: 0;
+      margin-right: 0;
     }
-
+    .problem-header .section-label {
+      display: inline-block;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-ls);
+      font-weight: var(--label-weight);
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: var(--space-lg);
+    }
     .problem-header h2 {
-      margin-bottom: 0;
+      font-family: var(--font-display);
+      font-size: var(--display-xl);
+      line-height: var(--display-lh-tight);
+      letter-spacing: var(--display-ls-tight);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
     }
-
-    .problem-intro {
-      font-size: 16px;
-      line-height: 24px;
-      color: var(--color-text-muted);
-      margin-top: 16px;
-    }
-
     .problem-blocks {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-top: 64px;
+      gap: var(--space-2xl);
     }
-
+    @media (max-width: 900px) {
+      .problem-blocks { grid-template-columns: 1fr; gap: var(--space-xl); }
+    }
     .problem-block {
-      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--color-text-muted);
-      line-height: 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      max-width: 22rem;
     }
-
-    .problem-icon {
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--color-accent-tint);
-      border-radius: 16px;
-      margin-bottom: 16px;
+    .problem-number {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: var(--display-md);
+      line-height: 1;
+      color: var(--brand-accent);
+      margin-bottom: var(--space-md);
+      font-variant-numeric: tabular-nums;
     }
-
-    .problem-icon svg {
-      width: 20px;
-      height: 20px;
-      color: var(--color-accent);
-    }
-
     .problem-title {
-      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-family: var(--font-display);
+      font-size: var(--display-sm);
+      line-height: var(--display-lh-normal);
+      letter-spacing: var(--display-ls-normal);
       font-weight: 500;
-      color: var(--color-text-primary);
-      display: block;
-      margin-bottom: 4px;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-sm);
     }
-
-    @media (max-width: 1024px) {
-      .problem-blocks {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-    }
-
-    @media (max-width: 640px) {
+    .problem-body {
+      font-size: var(--text-md);
+      line-height: var(--body-lh-relaxed);
+      color: var(--text-secondary);
+      margin: 0;
     }
 
     /* === SECTION: HOW IT WORKS === */
@@ -1620,27 +1618,21 @@
       <div class="problem-blocks">
 
         <div class="problem-block">
-          <div class="problem-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3-3h-9m9 0-3-3m3 3-3 3" /></svg>
-          </div>
-          <span class="problem-title">97% of visitors leave in silence.</span>
-          They had intent, they had budget — your website just never started the conversation.
+          <span class="problem-number" aria-hidden="true">01</span>
+          <h3 class="problem-title">97% of visitors leave in silence.</h3>
+          <p class="problem-body">They had intent, they had budget — your website just never started the conversation.</p>
         </div>
 
         <div class="problem-block">
-          <div class="problem-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
-          </div>
-          <span class="problem-title">Your contact form is not a sales tool.</span>
-          Only the already-convinced fill it. Everyone else disappears quietly.
+          <span class="problem-number" aria-hidden="true">02</span>
+          <h3 class="problem-title">Your contact form is not a sales tool.</h3>
+          <p class="problem-body">Only the already-convinced fill it. Everyone else disappears quietly.</p>
         </div>
 
         <div class="problem-block">
-          <div class="problem-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-          </div>
-          <span class="problem-title">By the time you follow up, it's over.</span>
-          Leads go cold in hours. The window closes before you knew it was open.
+          <span class="problem-number" aria-hidden="true">03</span>
+          <h3 class="problem-title">By the time you follow up, it's over.</h3>
+          <p class="problem-body">Leads go cold in hours. The window closes before you knew it was open.</p>
         </div>
 
       </div>
