@@ -1,194 +1,185 @@
 /**
- * Croissant — Design Tokens
- * Single source of truth for all color and typography values.
- * Import this file before any other stylesheet.
- */
-
-/**
- * ── Font Imports ──────────────────────────────────────────────────────────
- *
- * SF Pro is Apple's proprietary system font and cannot be self-hosted or
- * loaded from a CDN. It is pre-installed on macOS, iOS, and iPadOS.
- * On non-Apple platforms the stack falls back to Segoe UI → system-ui.
- *
- * Inter Display is available on Google Fonts. Add this <link> in <head>
- * before tokens.css (or @import at the very top of your root stylesheet):
- *
- *   <link rel="preconnect" href="https://fonts.googleapis.com">
- *   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- *   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
- *
- * The `opsz` (optical size) axis at 32+ activates the "Display" optical
- * size variant automatically — no separate family name needed.
+ * Croissant — Design Tokens v2
+ * Warm base, vibrant signature gradient, corporate-playful.
  */
 
 :root {
-  /* ── Backgrounds ─────────────────────────────── */
-  --color-bg-primary:    #FBFAF6;   /* warm off-white — default page surface */
-  --color-bg-secondary:  #F7F4ED;   /* warm cream — elevated cards, panels    */
-  --color-bg-tertiary:   #FFFFFF;   /* pure white — floating / modal surfaces */
+  /* ── Brand gradient (signature, used as radial) ───────────────── */
+  --brand-g-0: #FFA808;
+  --brand-g-1: #FF4212;
+  --brand-g-2: #FF1424;
+  --brand-g-3: #FF44E9;
+  --brand-g-4: #6644EA;
 
-  /* ── Borders ─────────────────────────────────── */
-  --color-border:        #ECEAE4;   /* soft warm grey                         */
+  --brand-gradient-radial:
+    radial-gradient(circle at 30% 20%,
+      var(--brand-g-0) 0%,
+      var(--brand-g-1) 18%,
+      var(--brand-g-2) 42%,
+      var(--brand-g-3) 74%,
+      var(--brand-g-4) 100%);
 
-  /* ── Text ────────────────────────────────────── */
-  --color-text-primary:  #171717;   /* near-black — headings, body            */
-  --color-text-secondary:#525252;   /* muted grey — captions, meta, labels    */
-  --color-text-inverse:  #FFFFFF;   /* white — text on dark/colored surfaces  */
+  --brand-gradient-linear:
+    linear-gradient(135deg,
+      var(--brand-g-0) 0%,
+      var(--brand-g-2) 45%,
+      var(--brand-g-4) 100%);
 
-  /* ── Buttons ─────────────────────────────────── */
-  --color-bg-button:     #FBFAF6;   /* same as bg-primary — default btn fill  */
+  /* Single-color brand accent (for borders, focus rings, small text accents) */
+  --brand-accent: #FF1424;          /* vermilion — derived from gradient midpoint */
+  --brand-accent-soft: #FFE6DC;     /* tinted cream for subtle backgrounds */
 
-  /* ════════════════════════════════════════════════════════════════════════
-     TYPOGRAPHY
-     ════════════════════════════════════════════════════════════════════════ */
+  /* ── Surfaces (warm neutrals tinted toward amber) ─────────────── */
+  --surface-0: #FBFAF6;   /* page background, warm off-white */
+  --surface-1: #F7F4ED;   /* elevated panels, cards */
+  --surface-2: #FFFFFF;   /* floating elements, modal */
+  --surface-ink: #1A1613; /* near-black, warm-tinted (not #000) */
 
-  /* ── Font Families ───────────────────────────── */
-  --font-heading: "SF Pro Display", "SF Pro Text",
-                  ui-sans-serif,                   /* macOS/iOS system UI    */
-                  -apple-system,
-                  BlinkMacSystemFont,
-                  "Segoe UI",
-                  system-ui, sans-serif;
+  /* ── Text ─────────────────────────────────────────────────────── */
+  --text-primary:   #1A1613;
+  --text-secondary: #5A524B;
+  --text-tertiary:  #8A8078;
+  --text-inverse:   #FBFAF6;
 
-  --font-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
-  /* Inter loaded at opsz ≥ 14 activates the Display optical-size variant   */
+  /* ── Borders ──────────────────────────────────────────────────── */
+  --border-subtle: #ECEAE4;
+  --border-strong: #D8D3C9;
 
-  /* ── Font Weights ────────────────────────────── */
-  --fw-regular:    400;
-  --fw-semibold:   600;
+  /* ── Elevation (layered, color-tinted, low opacity) ───────────── */
+  --shadow-sm:
+    0 1px 2px rgba(26, 22, 19, 0.04),
+    0 1px 1px rgba(26, 22, 19, 0.03);
+  --shadow-md:
+    0 4px 12px rgba(26, 22, 19, 0.06),
+    0 2px 4px rgba(26, 22, 19, 0.04);
+  --shadow-lg:
+    0 24px 48px -12px rgba(26, 22, 19, 0.12),
+    0 8px 16px -8px rgba(26, 22, 19, 0.08);
+  --shadow-brand:
+    0 24px 60px -16px rgba(255, 20, 36, 0.18),
+    0 8px 20px -8px rgba(102, 68, 234, 0.12);
 
-  /* ── Headings ────────────────────────────────── */
-  /* H1 */
-  --h1-size:       3.5rem;          /* 56px  */
-  --h1-lh:         4rem;            /* 64px  */
-  --h1-ls:         -0.0625rem;      /* -1px  */
-  --h1-weight:     var(--fw-semibold);
-  --h1-font:       var(--font-heading);
+  /* ── Radii ────────────────────────────────────────────────────── */
+  --radius-xs:  6px;
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-pill: 999px;
 
-  /* H2 */
-  --h2-size:       2.5rem;          /* 40px  */
-  --h2-lh:         3rem;            /* 48px  */
-  --h2-ls:         -0.0625rem;      /* -1px  */
-  --h2-weight:     var(--fw-semibold);
-  --h2-font:       var(--font-heading);
+  /* ── Spacing scale (4pt, semantic names) ──────────────────────── */
+  --space-2xs:  4px;
+  --space-xs:   8px;
+  --space-sm:   12px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+  --space-3xl:  64px;
+  --space-4xl:  96px;
+  --space-5xl:  128px;
 
-  /* H3 */
-  --h3-size:       2rem;            /* 32px  */
-  --h3-lh:         2.5rem;          /* 40px  */
-  --h3-ls:         -0.0625rem;      /* -1px  */
-  --h3-weight:     var(--fw-semibold);
-  --h3-font:       var(--font-heading);
+  /* ── Typography ───────────────────────────────────────────────── */
+  /* DISPLAY: PP Editorial New (Option 2). Swap src in this block to change option. */
+  --font-display:
+    "PP Editorial New",
+    ui-serif, Georgia, "Times New Roman", serif;
 
-  /* H4 */
-  --h4-size:       1.5rem;          /* 24px  */
-  --h4-lh:         2rem;            /* 32px  */
-  --h4-ls:         -0.0625rem;      /* -1px  */
-  --h4-weight:     var(--fw-semibold);
-  --h4-font:       var(--font-heading);
+  --font-body:
+    "Inter",
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 
-  /* H5 */
-  --h5-size:       1.25rem;         /* 20px  */
-  --h5-lh:         1.625rem;        /* 26px  */
-  --h5-ls:         0rem;            /*  0px  */
-  --h5-weight:     var(--fw-semibold);
-  --h5-font:       var(--font-heading);
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
 
-  /* ── Body Text ───────────────────────────────── */
-  /* Text Lg */
-  --text-lg-size:  1.125rem;        /* 18px  */
-  --text-lg-lh:    1.625rem;        /* 26px  */
-  --text-lg-ls:    0rem;
-  --text-lg-weight:var(--fw-regular);
-  --text-lg-font:  var(--font-body);
+  /* Display type scale (fluid clamp, marketing page) */
+  --display-2xl: clamp(3.5rem, 2.5rem + 4.5vw, 6rem);     /* 56 → 96 */
+  --display-xl:  clamp(2.75rem, 2rem + 3.5vw, 4.5rem);    /* 44 → 72 */
+  --display-lg:  clamp(2.25rem, 1.75rem + 2.25vw, 3.5rem);/* 36 → 56 */
+  --display-md:  clamp(1.75rem, 1.5rem + 1vw, 2.25rem);   /* 28 → 36 */
+  --display-sm:  clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem); /* 22 → 26 */
 
-  /* Text Md */
-  --text-md-size:  1rem;            /* 16px  */
-  --text-md-lh:    1.5rem;          /* 24px  */
-  --text-md-ls:    0rem;
-  --text-md-weight:var(--fw-regular);
-  --text-md-font:  var(--font-body);
+  --display-lh-tight: 1.02;
+  --display-lh-normal: 1.1;
+  --display-ls-tight: -0.03em;
+  --display-ls-normal: -0.02em;
 
-  /* Text Sm */
-  --text-sm-size:  0.875rem;        /* 14px  */
-  --text-sm-lh:    1.25rem;         /* 20px  */
-  --text-sm-ls:    0rem;
-  --text-sm-weight:var(--fw-regular);
-  --text-sm-font:  var(--font-body);
+  /* Body type scale (rem, fixed) */
+  --text-xl:  1.25rem;   /* 20 */
+  --text-lg:  1.125rem;  /* 18 */
+  --text-md:  1rem;      /* 16 */
+  --text-sm:  0.875rem;  /* 14 */
+  --text-xs:  0.75rem;   /* 12 */
 
-  /* Text Xs */
-  --text-xs-size:  0.75rem;         /* 12px  */
-  --text-xs-lh:    1.625rem;        /* 26px  */
-  --text-xs-ls:    0rem;
-  --text-xs-weight:var(--fw-regular);
-  --text-xs-font:  var(--font-body);
+  --body-lh-relaxed: 1.7;
+  --body-lh-normal:  1.5;
+  --body-ls-normal:  0;
+
+  /* Eyebrow / small caps labels */
+  --label-size: 0.75rem;
+  --label-ls: 0.08em;
+  --label-weight: 500;
+
+  /* ── Container ────────────────────────────────────────────────── */
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 2vw, 2rem);
+
+  /* ── Motion ───────────────────────────────────────────────────── */
+  /* Custom easing justified in plan header — kept in tokens for consistency */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:   150ms;  /* hover, color, micro-feedback (baseline ≤ 200ms ✓) */
+  --dur-normal: 200ms;  /* button lifts, nav state (baseline ≤ 200ms ✓) */
+  --dur-slow:   420ms;  /* content reveal only (FAQ), NOT interaction */
+
+  /* ── Z-index scale (fixed, no arbitrary z-*) ───────────────────── */
+  --z-base:   0;
+  --z-raised: 10;
+  --z-sticky: 30;
+  --z-nav:    50;
+  --z-modal:  100;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   Semantic utility classes
-   Use these directly on elements, or as a reference for Tailwind classes.
-   ══════════════════════════════════════════════════════════════════════════ */
+/* ── Reset & base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
-.h1 {
-  font-family:     var(--h1-font);
-  font-size:       var(--h1-size);
-  line-height:     var(--h1-lh);
-  letter-spacing:  var(--h1-ls);
-  font-weight:     var(--h1-weight);
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-.h2 {
-  font-family:     var(--h2-font);
-  font-size:       var(--h2-size);
-  line-height:     var(--h2-lh);
-  letter-spacing:  var(--h2-ls);
-  font-weight:     var(--h2-weight);
+
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--body-lh-relaxed);
+  letter-spacing: var(--body-ls-normal);
+  text-wrap: pretty; /* baseline-ui: text-pretty for body */
 }
-.h3 {
-  font-family:     var(--h3-font);
-  font-size:       var(--h3-size);
-  line-height:     var(--h3-lh);
-  letter-spacing:  var(--h3-ls);
-  font-weight:     var(--h3-weight);
+
+/* baseline-ui: text-balance on headings */
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+
+/* baseline-ui: tabular-nums on data/numeric display */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Utility: safe-area padding for sticky/fixed elements (nav) */
+.safe-top { padding-top: max(0px, env(safe-area-inset-top)); }
+
+::selection {
+  background: var(--brand-accent);
+  color: var(--text-inverse);
 }
-.h4 {
-  font-family:     var(--h4-font);
-  font-size:       var(--h4-size);
-  line-height:     var(--h4-lh);
-  letter-spacing:  var(--h4-ls);
-  font-weight:     var(--h4-weight);
-}
-.h5 {
-  font-family:     var(--h5-font);
-  font-size:       var(--h5-size);
-  line-height:     var(--h5-lh);
-  letter-spacing:  var(--h5-ls);
-  font-weight:     var(--h5-weight);
-}
-.text-lg {
-  font-family:     var(--text-lg-font);
-  font-size:       var(--text-lg-size);
-  line-height:     var(--text-lg-lh);
-  letter-spacing:  var(--text-lg-ls);
-  font-weight:     var(--text-lg-weight);
-}
-.text-md {
-  font-family:     var(--text-md-font);
-  font-size:       var(--text-md-size);
-  line-height:     var(--text-md-lh);
-  letter-spacing:  var(--text-md-ls);
-  font-weight:     var(--text-md-weight);
-}
-.text-sm {
-  font-family:     var(--text-sm-font);
-  font-size:       var(--text-sm-size);
-  line-height:     var(--text-sm-lh);
-  letter-spacing:  var(--text-sm-ls);
-  font-weight:     var(--text-sm-weight);
-}
-.text-xs {
-  font-family:     var(--text-xs-font);
-  font-size:       var(--text-xs-size);
-  line-height:     var(--text-xs-lh);
-  letter-spacing:  var(--text-xs-ls);
-  font-weight:     var(--text-xs-weight);
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
