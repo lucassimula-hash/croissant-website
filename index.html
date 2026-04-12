@@ -558,7 +558,7 @@
     }
     .feat-card-hero {
       font-family: var(--font-display);
-      font-size: clamp(4rem, 2rem + 6vw, 6.5rem);
+      font-size: clamp(3rem, 1.5rem + 4vw, 4.5rem);
       line-height: 0.9;
       letter-spacing: var(--display-ls-tight);
       font-weight: 500;
@@ -624,7 +624,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--brand-gradient-radial);
+      background: var(--brand-accent);
       margin-bottom: var(--space-md);
       box-shadow: 0 0 0 4px var(--brand-accent-soft);
     }
@@ -776,33 +776,17 @@
     }
     .cta-card {
       position: relative;
-      overflow: hidden;
       padding: var(--space-4xl) var(--space-2xl);
       border-radius: var(--radius-xl);
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-brand), var(--shadow-lg);
+      box-shadow: var(--shadow-lg);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: var(--space-lg);
     }
-    .cta-card::before {
-      content: "";
-      position: absolute;
-      top: -30%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 140%;
-      height: 220%;
-      background: var(--brand-gradient-radial);
-      filter: blur(120px);
-      opacity: 0.28;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .cta-card > * { position: relative; z-index: 1; }
     .cta-card h2 {
       font-family: var(--font-display);
       font-size: var(--display-xl);
@@ -931,24 +915,6 @@
       .hero-inner { grid-template-columns: 1fr; gap: var(--space-2xl); }
     }
 
-    /* Background gradient orb (rare high-impact accent) */
-    .hero-bg-orb {
-      position: absolute;
-      top: 50%;
-      right: -8%;
-      width: 620px;
-      height: 620px;
-      transform: translateY(-50%);
-      background: var(--brand-gradient-radial);
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.42;
-      pointer-events: none;
-      z-index: 0;
-    }
-    @media (max-width: 900px) {
-      .hero-bg-orb { width: 420px; height: 420px; opacity: 0.3; right: -30%; top: 30%; }
-    }
 
     .hero-text {
       position: relative;
@@ -1032,7 +998,7 @@
       height: 4px;
       border-radius: 50%;
       transform: translateY(-50%);
-      background: color-mix(in srgb, var(--brand-accent) 55%, white);
+      background: var(--border-strong);
     }
     @media (max-width: 900px) {
       .hero-compat {
@@ -1055,7 +1021,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-brand), var(--shadow-lg);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
       font-family: var(--font-body);
       pointer-events: none;
@@ -1198,8 +1164,6 @@
   <section id="hero">
     <div class="container">
       <div class="hero-inner">
-        <div class="hero-bg-orb" aria-hidden="true"></div>
-
         <div class="hero-text">
           <h1>
             Stop waiting for inbound.<br>Create it.
