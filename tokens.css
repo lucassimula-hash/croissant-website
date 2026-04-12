@@ -1,73 +1,37 @@
 /**
- * Croissant — Design Tokens v2
- * Warm base, vibrant signature gradient, corporate-playful.
+ * Croissant — Design Tokens v3
+ * Pure neutral. Grey scale. Inter only. Logo gradient = sole color.
  */
 
 :root {
-  /* ── Brand gradient (signature, used as radial) ───────────────── */
-  --brand-g-0: #FFA808;
-  --brand-g-1: #FF4212;
-  --brand-g-2: #FF1424;
-  --brand-g-3: #FF44E9;
-  --brand-g-4: #6644EA;
+  /* ── Surfaces ─────────────────────────────────── */
+  --surface-0: #FAFAFA;   /* page background */
+  --surface-1: #F4F4F5;   /* elevated sections (HIW, FAQ) — zinc-100 */
+  --surface-2: #FFFFFF;   /* floating: cards, browser window, CTA card */
 
-  --brand-gradient-radial:
-    radial-gradient(circle at 30% 20%,
-      var(--brand-g-0) 0%,
-      var(--brand-g-1) 18%,
-      var(--brand-g-2) 42%,
-      var(--brand-g-3) 74%,
-      var(--brand-g-4) 100%);
+  /* ── Text ─────────────────────────────────────── */
+  --text-primary:   #111111;
+  --text-secondary: #6B7280;
+  --text-tertiary:  #9CA3AF;
 
-  --brand-gradient-linear:
-    linear-gradient(135deg,
-      var(--brand-g-0) 0%,
-      var(--brand-g-2) 45%,
-      var(--brand-g-4) 100%);
+  /* ── Borders ──────────────────────────────────── */
+  --border-subtle: #E5E7EB;
+  --border-strong: #D1D5DB;
 
-  /* Single-color brand accent (for borders, focus rings, small text accents) */
-  --brand-accent: #FF1424;          /* vermilion — derived from gradient midpoint */
-  --brand-accent-soft: #FFE6DC;     /* tinted cream for subtle backgrounds */
+  /* ── Shadows (minimal, neutral) ───────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
 
-  /* ── Surfaces (warm neutrals tinted toward amber) ─────────────── */
-  --surface-0: #FBFAF6;   /* page background, warm off-white */
-  --surface-1: #F7F4ED;   /* elevated panels, cards */
-  --surface-2: #FFFFFF;   /* floating elements, modal */
-  --surface-ink: #1A1613; /* near-black, warm-tinted (not #000) */
-
-  /* ── Text ─────────────────────────────────────────────────────── */
-  --text-primary:   #1A1613;
-  --text-secondary: #5A524B;
-  --text-tertiary:  #8A8078;
-  --text-inverse:   #FBFAF6;
-
-  /* ── Borders ──────────────────────────────────────────────────── */
-  --border-subtle: #ECEAE4;
-  --border-strong: #D8D3C9;
-
-  /* ── Elevation (layered, color-tinted, low opacity) ───────────── */
-  --shadow-sm:
-    0 1px 2px rgba(26, 22, 19, 0.04),
-    0 1px 1px rgba(26, 22, 19, 0.03);
-  --shadow-md:
-    0 4px 12px rgba(26, 22, 19, 0.06),
-    0 2px 4px rgba(26, 22, 19, 0.04);
-  --shadow-lg:
-    0 24px 48px -12px rgba(26, 22, 19, 0.12),
-    0 8px 16px -8px rgba(26, 22, 19, 0.08);
-  --shadow-brand:
-    0 24px 60px -16px rgba(26, 22, 19, 0.12),
-    0 8px 20px -8px rgba(26, 22, 19, 0.06);
-
-  /* ── Radii ────────────────────────────────────────────────────── */
-  --radius-xs:  6px;
-  --radius-sm:  10px;
-  --radius-md:  16px;
-  --radius-lg:  24px;
-  --radius-xl:  32px;
+  /* ── Radii ────────────────────────────────────── */
+  --radius-xs:  4px;
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
   --radius-pill: 999px;
 
-  /* ── Spacing scale (4pt, semantic names) ──────────────────────── */
+  /* ── Spacing (4pt scale, unchanged) ───────────── */
   --space-2xs:  4px;
   --space-xs:   8px;
   --space-sm:   12px;
@@ -79,12 +43,7 @@
   --space-4xl:  96px;
   --space-5xl:  128px;
 
-  /* ── Typography ───────────────────────────────────────────────── */
-  /* DISPLAY: PP Editorial New (Option 2). Swap src in this block to change option. */
-  --font-display:
-    "PP Editorial New",
-    ui-serif, Georgia, "Times New Roman", serif;
-
+  /* ── Typography — Inter only ──────────────────── */
   --font-body:
     "Inter",
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
@@ -93,49 +52,45 @@
   --fw-regular:   400;
   --fw-medium:    500;
   --fw-semibold:  600;
-  --fw-bold:      700;
 
-  /* Display type scale (fluid clamp, marketing page) */
-  --display-2xl: clamp(2.75rem, 2rem + 3vw, 4.25rem);     /* 44 → 68 */
-  --display-xl:  clamp(2.25rem, 1.75rem + 2vw, 3.25rem);  /* 36 → 52 */
-  --display-lg:  clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);  /* 28 → 40 */
-  --display-md:  clamp(1.75rem, 1.5rem + 1vw, 2.25rem);   /* 28 → 36 */
-  --display-sm:  clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem); /* 22 → 26 */
+  /* Display scale (fluid, semibold, tight tracking) */
+  --display-2xl: clamp(2.5rem, 1.75rem + 3vw, 3.5rem);     /* 40 → 56 */
+  --display-xl:  clamp(2rem, 1.5rem + 2vw, 2.75rem);        /* 32 → 44 */
+  --display-lg:  clamp(1.625rem, 1.375rem + 1vw, 2rem);     /* 26 → 32 */
+  --display-md:  clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);/* 22 → 26 */
+  --display-sm:  1.125rem;                                    /* 18, fixed */
 
-  --display-lh-tight: 1.02;
-  --display-lh-normal: 1.1;
-  --display-ls-tight: -0.03em;
+  --display-lh-tight:  1.08;
+  --display-lh-normal: 1.15;
+  --display-ls-tight:  -0.035em;
   --display-ls-normal: -0.02em;
 
-  /* Body type scale (rem, fixed) */
-  --text-xl:  1.25rem;   /* 20 */
-  --text-lg:  1.125rem;  /* 18 */
-  --text-md:  1rem;      /* 16 */
-  --text-sm:  0.875rem;  /* 14 */
-  --text-xs:  0.75rem;   /* 12 */
+  /* Body scale (rem, fixed) */
+  --text-lg:  1.0625rem;  /* 17 */
+  --text-md:  1rem;       /* 16 */
+  --text-sm:  0.875rem;   /* 14 */
+  --text-xs:  0.75rem;    /* 12 */
 
-  --body-lh-relaxed: 1.7;
+  --body-lh-relaxed: 1.6;
   --body-lh-normal:  1.5;
-  --body-ls-normal:  0;
 
-  /* Eyebrow / small caps labels */
-  --label-size: 0.75rem;
-  --label-ls: 0.08em;
+  /* Label style */
+  --label-size:   0.75rem;
+  --label-ls:     0.06em;
   --label-weight: 500;
 
-  /* ── Container ────────────────────────────────────────────────── */
+  /* ── Container ────────────────────────────────── */
   --container-max: 1200px;
   --container-pad: clamp(1rem, 2vw, 2rem);
 
-  /* ── Motion ───────────────────────────────────────────────────── */
-  /* Custom easing justified in plan header — kept in tokens for consistency */
+  /* ── Motion ───────────────────────────────────── */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast:   150ms;  /* hover, color, micro-feedback (baseline ≤ 200ms ✓) */
-  --dur-normal: 200ms;  /* button lifts, nav state (baseline ≤ 200ms ✓) */
-  --dur-slow:   420ms;  /* content reveal only (FAQ), NOT interaction */
+  --dur-fast:   150ms;
+  --dur-normal: 200ms;
+  --dur-slow:   420ms;
 
-  /* ── Z-index scale (fixed, no arbitrary z-*) ───────────────────── */
+  /* ── Z-index ──────────────────────────────────── */
   --z-base:   0;
   --z-raised: 10;
   --z-sticky: 30;
@@ -143,7 +98,7 @@
   --z-modal:  100;
 }
 
-/* ── Reset & base ────────────────────────────────────────────────── */
+/* ── Reset & base ────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -159,22 +114,15 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-md);
   line-height: var(--body-lh-relaxed);
-  letter-spacing: var(--body-ls-normal);
-  text-wrap: pretty; /* baseline-ui: text-pretty for body */
+  text-wrap: pretty;
 }
 
-/* baseline-ui: text-balance on headings */
 h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
-
-/* baseline-ui: tabular-nums on data/numeric display */
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Utility: safe-area padding for sticky/fixed elements (nav) */
-.safe-top { padding-top: max(0px, env(safe-area-inset-top)); }
-
 ::selection {
-  background: var(--brand-accent);
-  color: var(--text-inverse);
+  background: var(--text-primary);
+  color: var(--surface-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
