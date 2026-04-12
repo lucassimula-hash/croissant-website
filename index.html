@@ -526,283 +526,180 @@
     }
 
 
-    /* === SECTION: FEATURES === */
+    /* ══════════ FEATURES ══════════ */
     #features {
-      padding-block: var(--section-padding);
-      background-color: var(--color-bg);
+      padding: var(--space-5xl) 0;
+      background: var(--surface-0);
     }
-
+    #features .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
     .feat-header {
-      max-width: 560px;
+      text-align: left;
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 40rem;
+      margin-bottom: var(--space-3xl);
     }
-
     .feat-header .section-label {
-      color: var(--color-text-muted);
+      display: inline-block;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-ls);
+      font-weight: var(--label-weight);
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      background: none;
+      border: none;
+      padding: 0;
+      margin-bottom: var(--space-lg);
     }
-
     .feat-header h2 {
-      color: var(--color-text-primary);
-      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: var(--display-xl);
+      line-height: var(--display-lh-tight);
+      letter-spacing: var(--display-ls-tight);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-sm);
     }
-
     .feat-subheadline {
-      font-size: 17px;
-      color: var(--color-text-muted);
-      line-height: 1.6;
-      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: var(--body-lh-relaxed);
+      color: var(--text-secondary);
+      margin: 0;
     }
 
+    /* Bento grid: 3 columns, asymmetric rows */
     .feat-cards {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 56px;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--space-lg);
+    }
+    @media (max-width: 900px) {
+      .feat-cards {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
     }
 
     .feat-card {
-      width: 100%;
-      background: var(--color-surface);
-      border-radius: var(--radius-md);
       display: flex;
-      flex-direction: row;
-      align-items: center;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-xl);
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--dur-normal) var(--ease-out-quart),
+                  box-shadow var(--dur-normal) var(--ease-out-quart);
+    }
+    .feat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Large bento cell (dashboard) — spans 2 cols + 2 rows */
+    .feat-card--large {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: var(--surface-2);
       justify-content: space-between;
-      padding: 32px;
-      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .feat-card--large { grid-column: span 1; grid-row: span 1; }
+    }
+    .feat-card-visual {
+      flex: 1;
+      min-height: 220px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .feat-card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .feat-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    .feat-card-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .feat-card-content {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex: 1;
+      gap: var(--space-2xs);
     }
-
     .feat-card-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--color-text-primary);
-      letter-spacing: -0.01em;
+      font-family: var(--font-display);
+      font-size: var(--display-sm);
+      line-height: var(--display-lh-normal);
+      letter-spacing: var(--display-ls-normal);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
     }
-
     .feat-card-text {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--color-text-muted);
-      line-height: 1.6;
+      font-family: var(--font-body);
+      font-size: var(--text-md);
+      line-height: var(--body-lh-relaxed);
+      color: var(--text-secondary);
+      margin: 0;
     }
 
-    .feat-card-icon {
-      flex-shrink: 0;
-      color: var(--color-border);
-    }
-
-    .feat-card-icon svg {
-      width: 56px;
-      height: 56px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Feature illustrations — shared */
-    .fi-mock {
-      width: 100%;
-      max-width: 340px;
-      background: #1e1e1e;
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .fi-mock-header {
-      display: flex;
+    /* Typographic card (no icon, big 24/7) — spans full width */
+    .feat-card--typographic {
+      grid-column: 1 / -1;
+      flex-direction: row;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: var(--space-3xl);
     }
-
-    .fi-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    .fi-badge--hot  { background: rgba(255,80,80,0.15); color: #ff6b6b; }
-    .fi-badge--warm { background: rgba(255,160,60,0.15); color: #ffa03c; }
-    .fi-badge--new  { background: rgba(21,93,252,0.18); color: #6b9fff; }
-    .fi-badge--ok   { background: rgba(60,210,120,0.15); color: #4cd98a; }
-
-    .fi-meta {
-      font-size: 11px;
-      color: rgba(255,255,255,0.3);
-    }
-
-    .fi-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.4;
-    }
-
-    .fi-body {
-      font-size: 12px;
-      color: rgba(255,255,255,0.4);
-      line-height: 1.6;
-    }
-
-    .fi-divider {
-      height: 1px;
-      background: rgba(255,255,255,0.06);
-    }
-
-    .fi-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .fi-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.07);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.5);
-      flex-shrink: 0;
-    }
-
-    .fi-conv-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.85);
-      flex: 1;
-    }
-
-    .fi-conv-preview {
-      font-size: 11px;
-      color: rgba(255,255,255,0.35);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 140px;
-    }
-
-    .fi-conv-time {
-      font-size: 10px;
-      color: rgba(255,255,255,0.25);
-    }
-
-    .fi-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .fi-dot--green  { background: #4cd98a; }
-    .fi-dot--orange { background: #ffa03c; }
-    .fi-dot--grey   { background: rgba(255,255,255,0.2); }
-
-    /* Slots (card 3) */
-    .fi-slots {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .fi-slot {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      font-size: 12px;
-      color: rgba(255,255,255,0.6);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .fi-slot--selected {
-      border-color: rgba(21,93,252,0.6);
-      background: rgba(21,93,252,0.12);
-      color: #6b9fff;
-    }
-
-    .fi-slot-check {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(21,93,252,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Notif (card 4) */
-    .fi-notif {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-
-    .fi-notif-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(21,93,252,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 13px;
-    }
-
-    .fi-notif-text {
-      flex: 1;
-    }
-
-    .fi-notif-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.85);
-    }
-
-    .fi-notif-sub {
-      font-size: 11px;
-      color: rgba(255,255,255,0.35);
-      margin-top: 2px;
-    }
-
-    .fi-notif-time {
-      font-size: 10px;
-      color: rgba(255,255,255,0.2);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 1024px) {
-      .feat-cards {
-        grid-template-columns: 1fr;
+    @media (max-width: 900px) {
+      .feat-card--typographic {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-lg);
       }
     }
-
-    @media (max-width: 640px) {
-      .feat-cards {
-        grid-template-columns: 1fr;
-      }
+    .feat-card-hero {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 2rem + 6vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: var(--display-ls-tight);
+      font-weight: 500;
+      color: var(--brand-accent);
+      font-variant-numeric: tabular-nums;
     }
 
     /* === SECTION: TRUST === */
@@ -1677,47 +1574,45 @@
       <!-- Cards -->
       <div class="feat-cards">
 
-        <!-- Card 1: Dashboard -->
-        <div class="feat-card">
+        <!-- Card 1: Dashboard (large bento cell) -->
+        <div class="feat-card feat-card--large">
+          <div class="feat-card-visual">
+            <img src="Brand_assets/dashboard-ref.png" alt="Croissant dashboard preview showing live conversations and lead list">
+          </div>
           <div class="feat-card-content">
             <p class="feat-card-title">Real-time dashboard</p>
             <p class="feat-card-text">See every conversation as it happens. Track what visitors ask and fine-tune responses.</p>
-          </div>
-          <div class="feat-card-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           </div>
         </div>
 
         <!-- Card 2: Lead qualification -->
         <div class="feat-card">
+          <div class="feat-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          </div>
           <div class="feat-card-content">
             <p class="feat-card-title">Smart lead qualification</p>
             <p class="feat-card-text">No forms, no friction. Croissant asks the right questions and surfaces your hottest leads.</p>
           </div>
-          <div class="feat-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-          </div>
         </div>
 
-        <!-- Card 3: Booking in chat -->
+        <!-- Card 3: In-chat booking -->
         <div class="feat-card">
+          <div class="feat-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          </div>
           <div class="feat-card-content">
             <p class="feat-card-title">In-chat booking</p>
             <p class="feat-card-text">Prospects pick a slot right in the conversation. It lands straight in your calendar.</p>
           </div>
-          <div class="feat-card-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
-          </div>
         </div>
 
-        <!-- Card 4: Always on -->
-        <div class="feat-card">
+        <!-- Card 4: Always on (typographic, no icon) -->
+        <div class="feat-card feat-card--typographic">
+          <div class="feat-card-hero" aria-hidden="true">24/7</div>
           <div class="feat-card-content">
-            <p class="feat-card-title">Always on, 24/7</p>
+            <p class="feat-card-title">Always on</p>
             <p class="feat-card-text">Your best leads don't wait for business hours. Croissant is always ready, always converting.</p>
-          </div>
-          <div class="feat-card-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
         </div>
 
