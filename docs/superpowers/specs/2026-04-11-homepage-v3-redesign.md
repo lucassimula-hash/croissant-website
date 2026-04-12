@@ -154,19 +154,21 @@ Slightly tighter than v2 to match the cleaner aesthetic.
 ### Hero
 
 - **Layout:** centered, single column, max-width 580px for text block
-- **Badge:** pill with border `#E5E7EB`, text `--text-tertiary`, "Now in public beta" — 12px medium
-- **H1:** `--display-2xl` (40→56px), semibold, `#111`, tight tracking `-0.035em`, line-height 1.08. Copy: "Your website talks. Your calendar fills." (or keep existing "Stop waiting for inbound. Create it." — user to confirm)
-- **Subheadline:** `--text-lg` (17px), `--text-secondary`, max-width 440px. Copy: existing subheadline preserved.
-- **CTA row:** two buttons side by side
-  - Primary: "Start free" or "Join the Beta" — pill, `bg: #111`, `text: #fff`
-  - Secondary: "Watch demo" or "See how it works" — pill, `bg: transparent`, `border: #D1D5DB`, `text: #111`
+- **No badge.** No "Now in public beta" pill — cleaner without it. Beta status is implicit in the CTA label.
+- **H1:** `--display-2xl` (40→56px), semibold, `#111`, tight tracking `-0.035em`, line-height 1.08. Copy: **"Your website talks. Your calendar fills."**
+- **Subheadline:** `--text-lg` (17px), `--text-secondary`, max-width 440px. Copy: "Croissant is an AI sales agent that engages visitors, qualifies leads, and books demos — automatically."
+- **CTA:** single button, no secondary
+  - "Join the Beta" — pill, `bg: #111`, `text: #fff`, links to existing mailto
 - **Browser window:** full-width (max 660px), centered below CTAs with 48px gap
   - Chrome bar: dots (red/yellow/green) + URL bar `yourcompany.com` in grey
-  - Interior: 2-column — left = wireframe skeleton of a generic site, right = Croissant widget popup showing a 3-message conversation (bot initiates → visitor replies → bot books)
+  - Interior: 2-column — left = wireframe skeleton of a generic site, right = Croissant widget popup showing a 3-message conversation:
+    1. Bot: "Hi! I see you're looking at our enterprise plan. Want me to walk you through it?"
+    2. Visitor: "Yes, what's included?"
+    3. Bot: "Great — let me book you a quick call with the team. When works best?"
   - Shadow: `--shadow-lg`
   - Border: `1px solid #E5E7EB`
   - Radius: `--radius-md` (12px)
-- **Proof items:** removed from hero. Compat strip only.
+- **No proof rail.** Removed — compat strip is enough below the browser window.
 - **Compat strip:** "Webflow · Framer · WordPress · Custom code" in `--text-tertiary` 11px, dot separators in `#D1D5DB`. Centered, 20px below browser window.
 - **Padding:** 96px top, 128px bottom
 
@@ -325,10 +327,10 @@ Unchanged from v2 except:
 
 ---
 
-## Open Questions (resolve before implementation)
+## Resolved Decisions
 
-1. **Hero H1 copy:** keep "Stop waiting for inbound. Create it." or change to "Your website talks. Your calendar fills." (shown in mood board)? User to confirm.
-2. **Secondary CTA label:** "Watch demo" or "See how it works"? Either works. User to confirm.
-3. **Primary CTA label:** keep "Join the Beta" or change to "Get started" / "Start free"? User to confirm.
-4. **Hero badge:** "Now in public beta" — is this accurate? Is it still beta? User to confirm.
-5. **Browser window widget conversation:** keep the existing 4-message chat from v2, or use the 3-message version from the mood board (bot initiates proactively)? User to confirm which reads better as a product demo.
+1. **Hero H1 copy:** → "Your website talks. Your calendar fills."
+2. **CTA:** → single button "Join the Beta" (mailto). No secondary CTA.
+3. **Hero badge:** → removed. No "Now in public beta" pill.
+4. **Browser window conversation:** → 3-message version (bot initiates proactively): "Hi! I see you're looking at our enterprise plan..." → "Yes, what's included?" → "Great — let me book you a quick call..."
+5. **Hero proof rail:** → removed. Compat strip only.
