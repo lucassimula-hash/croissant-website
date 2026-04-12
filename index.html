@@ -901,97 +901,63 @@
       padding-bottom: var(--space-lg);
     }
 
-    /* === SECTION: CTA === */
+    /* ══════════ CTA ══════════ */
     #cta {
-      padding-block: var(--section-padding);
-      background-color: var(--color-bg);
+      padding: var(--space-4xl) 0 var(--space-5xl);
     }
-
-    .cta-card {
+    #cta .container {
+      max-width: var(--container-max);
       margin: 0 auto;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 24px;
-      padding: 64px 32px;
+      padding: 0 var(--container-pad);
+    }
+    .cta-card {
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-4xl) var(--space-2xl);
+      border-radius: var(--radius-xl);
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-brand), var(--shadow-lg);
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
+      gap: var(--space-lg);
     }
-
-    .cta-card h2 {
-      max-width: 480px;
-    }
-
-    .cta-subheadline {
-      font-size: 17px;
-      color: var(--color-text-muted);
-      max-width: 420px;
-      margin-top: 16px;
-      line-height: 1.6;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 12px;
-      margin-top: 32px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Shiny primary button */
-    .btn-shiny {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #1e6aff 0%, #155DFC 50%, #0f46d0 100%);
-      color: #ffffff;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      position: relative;
-      overflow: hidden;
-      transition: opacity var(--transition-fast);
-    }
-
-    .btn-shiny::after {
-      content: '';
+    .cta-card::before {
+      content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
-      transform: translateX(-100%);
-      transition: transform 0.5s ease;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140%;
+      height: 220%;
+      background: var(--brand-gradient-radial);
+      filter: blur(120px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
     }
-
-    .btn-shiny:hover::after { transform: translateX(100%); }
-    .btn-shiny:hover { opacity: 0.92; }
-    .btn-shiny:active { opacity: 0.80; }
-    .btn-shiny:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 3px;
+    .cta-card > * { position: relative; z-index: 1; }
+    .cta-card h2 {
+      font-family: var(--font-display);
+      font-size: var(--display-xl);
+      line-height: var(--display-lh-tight);
+      letter-spacing: var(--display-ls-tight);
+      font-weight: 500;
+      color: var(--text-primary);
+      max-width: 24ch;
+      margin: 0;
     }
-
-    @media (max-width: 640px) {
-      .cta-card {
-        padding: 48px 24px;
-      }
-      .cta-buttons {
-        flex-direction: column;
-        width: 100%;
-      }
-      .cta-buttons .btn-shiny,
-      .cta-buttons .btn-ghost {
-        width: 100%;
-        justify-content: center;
-      }
+    .cta-subheadline {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: var(--body-lh-relaxed);
+      color: var(--text-secondary);
+      max-width: 42ch;
+      margin: 0;
     }
+    .cta-buttons { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); }
 
     /* === SECTION: FOOTER === */
     #footer {
