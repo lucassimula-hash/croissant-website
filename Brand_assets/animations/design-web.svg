@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="screens-title screens-desc">
+  <title id="screens-title">Design web</title>
+  <desc id="screens-desc">Un symbole géométrique devient une maquette web, adapte son contenu au mobile, puis retrouve sa forme initiale.</desc>
+  <style>
+    .screens-still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .screens-motion { display: none; }
+      .screens-still { display: inline; }
+    }
+  </style>
+  <g class="screens-still">
+    <g fill="none" stroke="#171714" stroke-dasharray="3 3">
+      <circle cx="150" cy="70" r="68"/><circle cx="230" cy="150" r="68"/>
+      <circle cx="150" cy="230" r="68"/><circle cx="70" cy="150" r="68"/>
+    </g>
+    <path fill="white" d="M150 70 L230 150 L150 230 L70 150 Z"/>
+    <path fill="#171714" d="M142 142 H158 V158 H142 Z"/>
+    <g fill="white"><circle cx="150" cy="70" r="7"/><circle cx="230" cy="150" r="7"/><circle cx="150" cy="230" r="7"/><circle cx="70" cy="150" r="7"/></g>
+  </g>
+  <g class="screens-motion">
+    <g fill="none" stroke="#171714" stroke-dasharray="3 3">
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;.07;.19;.83;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <circle cx="150" cy="70" r="68"/><circle cx="230" cy="150" r="68"/>
+      <circle cx="150" cy="230" r="68"/><circle cx="70" cy="150" r="68"/>
+    </g>
+    <path fill="white" d="M150 70 L230 150 L150 230 L70 150 Z">
+      <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M150 70 L230 150 L150 230 L70 150 Z;M150 70 L230 150 L150 230 L70 150 Z;M45 87 L255 87 L255 213 L45 213 Z;M45 87 L255 87 L255 213 L45 213 Z;M105 57 L195 57 L195 243 L105 243 Z;M105 57 L195 57 L195 243 L105 243 Z;M116 116 L184 116 L184 184 L116 184 Z;M150 70 L230 150 L150 230 L70 150 Z;M150 70 L230 150 L150 230 L70 150 Z" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </path>
+    <g fill="white">
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;.07;.19;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <circle cx="150" cy="70" r="7"><animate attributeName="cx" values="150;150;45;45;105;105;116;150;150" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/><animate attributeName="cy" values="70;70;87;87;57;57;116;70;70" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle cx="230" cy="150" r="7"><animate attributeName="cx" values="230;230;255;255;195;195;184;230;230" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/><animate attributeName="cy" values="150;150;87;87;57;57;116;150;150" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle cx="150" cy="230" r="7"><animate attributeName="cx" values="150;150;255;255;195;195;184;150;150" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/><animate attributeName="cy" values="230;230;213;213;243;243;184;230;230" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle cx="70" cy="150" r="7"><animate attributeName="cx" values="70;70;45;45;105;105;116;70;70" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/><animate attributeName="cy" values="150;150;213;213;243;243;184;150;150" dur="7s" repeatCount="indefinite" keyTimes="0;.07;.23;.44;.60;.76;.86;.96;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    </g>
+    <path fill="#171714" d="M142 142 L158 142 L158 158 L142 158 Z">
+      <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M142 142 L158 142 L158 158 L142 158 Z;M142 142 L158 142 L158 158 L142 158 Z;M61 101 L73 101 L73 113 L61 113 Z;M61 101 L73 101 L73 113 L61 113 Z;M117 71 L129 71 L129 83 L117 83 Z;M117 71 L129 71 L129 83 L117 83 Z;M142 142 L158 142 L158 158 L142 158 Z;M142 142 L158 142 L158 158 L142 158 Z" keyTimes="0;.1;.25;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </path>
+    <g fill="#171714">
+      <path opacity="0" d="M61 131 L132 131 L132 138 L61 138 Z">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.240000000;0.268571429;.76;.86;1" calcMode="spline" keySplines=".23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1"/>
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M61 131 L132 131 L132 138 L61 138 Z;M61 131 L132 131 L132 138 L61 138 Z;M117 103 L180 103 L180 110 L117 110 Z;M117 103 L180 103 L180 110 L117 110 Z;M142 142 L158 142 L158 158 L142 158 Z;M61 131 L132 131 L132 138 L61 138 Z" keyTimes="0;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      </path>
+      <path opacity="0" d="M61 147 L139 147 L139 151 L61 151 Z">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;.4;.4;0;0" keyTimes="0;0.247142857;0.275714286;.76;.86;1" calcMode="spline" keySplines=".23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1"/>
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M61 147 L139 147 L139 151 L61 151 Z;M61 147 L139 147 L139 151 L61 151 Z;M117 119 L183 119 L183 123 L117 123 Z;M117 119 L183 119 L183 123 L117 123 Z;M142 142 L158 142 L158 158 L142 158 Z;M61 147 L139 147 L139 151 L61 151 Z" keyTimes="0;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      </path>
+      <path opacity="0" d="M61 156 L119 156 L119 160 L61 160 Z">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;.4;.4;0;0" keyTimes="0;0.254285714;0.282857143;.76;.86;1" calcMode="spline" keySplines=".23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1"/>
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M61 156 L119 156 L119 160 L61 160 Z;M61 156 L119 156 L119 160 L61 160 Z;M117 128 L165 128 L165 132 L117 132 Z;M117 128 L165 128 L165 132 L117 132 Z;M142 142 L158 142 L158 158 L142 158 Z;M61 156 L119 156 L119 160 L61 160 Z" keyTimes="0;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      </path>
+      <path opacity="0" d="M61 174 L106 174 L106 188 L61 188 Z">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.261428571;0.290000000;.76;.86;1" calcMode="spline" keySplines=".23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1"/>
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M61 174 L106 174 L106 188 L61 188 Z;M61 174 L106 174 L106 188 L61 188 Z;M117 143 L162 143 L162 157 L117 157 Z;M117 143 L162 143 L162 157 L117 157 Z;M142 142 L158 142 L158 158 L142 158 Z;M61 174 L106 174 L106 188 L61 188 Z" keyTimes="0;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      </path>
+      <path opacity="0" d="M159 124 L239 124 L239 197 L159 197 Z">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;.16;.16;0;0" keyTimes="0;0.268571429;0.297142857;.76;.86;1" calcMode="spline" keySplines=".23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1;.23 1 .32 1"/>
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M159 124 L239 124 L239 197 L159 197 Z;M159 124 L239 124 L239 197 L159 197 Z;M117 170 L183 170 L183 229 L117 229 Z;M117 170 L183 170 L183 229 L117 229 Z;M142 142 L158 142 L158 158 L142 158 Z;M159 124 L239 124 L239 197 L159 197 Z" keyTimes="0;.44;.60;.76;.86;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      </path>
+    </g>
+  </g>
+</svg>
